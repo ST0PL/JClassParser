@@ -59,8 +59,8 @@ namespace JClassParser.JSpec.ClassFile.Formatters
         private static string FormatClassHeader(ClassFile klass)
         {
             string? extends = null;
-            if (klass.SuperClass is not null)
-                extends = $" extends {klass.SuperClass}";
+            if (klass.SuperClass is not null && klass.SuperClass != "java/lang/Object")
+                extends = $" extends {klass.SuperClass.Replace("/", ".")}";
 
             string? implements = null;
             if (klass.Interfaces.Length > 0)
