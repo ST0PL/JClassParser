@@ -64,7 +64,7 @@ namespace JClassParser.JSpec.ClassFile.Formatters
 
             string? implements = null;
             if (klass.Interfaces.Length > 0)
-                implements = $" implements {string.Join(", ", klass.Interfaces)}";
+                implements = $" implements {string.Join(", ", klass.Interfaces)}".Replace("/", ".");
 
             return $"{klass.ThisClass.Replace("/", ".")}{extends}{implements}";
         }
